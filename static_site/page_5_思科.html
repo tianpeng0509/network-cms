@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思科 - 企业网络运维平台</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="./index.html" class="logo">NetOps</a>
+            <nav class="nav" id="mainNav">
+                
+                <a href="./index.html" class="nav-link">首页</a>
+                
+                <a href="./page_2_华为.html" class="nav-link">华为</a>
+                
+                <a href="./page_3_华三.html" class="nav-link">华三</a>
+                
+                <a href="./page_4_锐捷.html" class="nav-link">锐捷</a>
+                
+                <a href="./page_5_思科.html" class="nav-link">思科</a>
+                
+                <a href="./page_6_工具下载.html" class="nav-link">工具下载</a>
+                
+                <a href="./page_7_测试.html" class="nav-link">测试</a>
+                
+            </nav>
+            
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            
+<article class="page-content layout-single">
+    <h1>思科</h1>
+    <div class="content-body"><h2>思科常用技术</h2>
+<ul>
+<li><strong>IOS-XE</strong> — 思科下一代网络操作系统（Linux内核）</li>
+<li><strong>VPC (Virtual PortChannel)</strong> — 跨设备链路聚合技术</li>
+<li><strong>FHRP (First Hop Redundancy Protocol)</strong> — HSRP/VRRP/GLBP网关冗余</li>
+<li><strong>ACI (Application Centric Infrastructure)</strong> — 以应用为中心的数据中心SDN</li>
+<li><strong>TrustSec</strong> — 基于SGT的安全组标签访问控制</li>
+</ul>
+<h2>企业常见案例</h2>
+<h3>案例一：VPC数据中心部署</h3>
+<p>数据中心采用Nexus 9000系列部署VPC，服务器双归接入两台VPC Peer设备。Peer keepalive采用mgmt0接口独立链路，Peer link承载控制平面流量。</p>
+<h3>案例二：HSRP网关冗余</h3>
+<p>企业核心层部署两台Catalyst 9500运行HSRP，配置preempt延迟300秒防止链路抖动导致主备频繁切换。上行通过EtherChannel聚合到出口路由器。</p>
+<h2>常见故障及解决方案</h2>
+<h3>EtherChannel负载不均</h3>
+<p><strong>现象：</strong>部分链路利用率高而其他链路空载<br><strong>排查：</strong>检查负载均衡算法（src-dst-ip/src-dst-mac）<br><strong>解决：</strong>改为src-dst-ip混合哈希，确保流量均匀分布</p>
+<h3>NAT配置冲突</h3>
+<p><strong>现象：</strong>部分用户无法访问公网<br><strong>排查：</strong>检查NAT pool地址重叠、ACL匹配顺序<br><strong>解决：</strong>调整NAT规则顺序，使用route-map精细化匹配</p></div>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 企业网络运维平台 &middot; 简约 · 高效</p>
+        </div>
+    </footer>
+
+    <script src="./static/js/main.js"></script>
+</body>
+</html>

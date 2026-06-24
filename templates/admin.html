@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 企业网络运维平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">NetOps</a>
+            <span class="admin-label">管理后台</span>
+            <a href="/" class="btn-admin">返回前台</a>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="admin-grid">
+                <div class="admin-panel">
+                    <h2>导航管理</h2>
+                    <div class="nav-list" id="navList">
+                        {% for item in nav_items %}
+                        <div class="nav-item-row" data-id="{{ item.id }}">
+                            <span class="drag-handle">⠿</span>
+                            <input type="text" class="nav-title-input" value="{{ item.title }}" placeholder="导航名称">
+                            <input type="text" class="nav-url-input" value="{{ item.url }}" placeholder="URL">
+                            <button class="btn-sm btn-save" onclick="updateNav({{ item.id }})">保存</button>
+                            <button class="btn-sm btn-danger" onclick="deleteNav({{ item.id }})">删除</button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button class="btn" onclick="addNav()">+ 添加导航</button>
+                </div>
+
+                <div class="admin-panel">
+                    <h2>页面管理</h2>
+                    <div class="page-list" id="pageList">
+                        {% for page in pages %}
+                        <div class="page-item-row">
+                            <strong>{{ page.title }}</strong>
+                            {% if page.is_homepage %}<span class="home-badge">首页</span>{% endif %}
+                            <span class="page-meta">布局: {{ page.layout }} | {{ page.updated_at.strftime('%Y-%m-%d') if page.updated_at else '' }}</span>
+                            <div class="page-actions">
+                                <button class="btn-sm" onclick="editPage({{ page.id }})">编辑</button>
+                                <button class="btn-sm btn-danger" onclick="deletePage({{ page.id }})">删除</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button class="btn" onclick="createPage()">+ 新建页面</button>
+                </div>
+
+                <div class="admin-panel">
+                    <h2>案例/故障管理</h2>
+                    <div class="case-list" id="caseList">
+                        {% for case in all_cases %}
+                        <div class="page-item-row">
+                            <span class="tag tag-{{ case.category }}">{{ '案例' if case.category == 'case' else '故障' }}</span>
+                            <span class="vendor-tag">{{ case.vendor }}</span>
+                            <strong>{{ case.title }}</strong>
+                            <div class="page-actions">
+                                <button class="btn-sm" onclick="editCase({{ case.id }})">编辑</button>
+                                <button class="btn-sm btn-danger" onclick="deleteCase({{ case.id }})">删除</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button class="btn" onclick="addCase()">+ 添加案例/故障</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="pageEditor">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editorTitle">编辑页面</h2>
+                <button class="modal-close" onclick="closeEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editPageId">
+                <div class="form-group">
+                    <label>页面标题</label>
+                    <input type="text" id="editPageTitle" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>布局</label>
+                    <select id="editPageLayout" class="form-input">
+                        <option value="single">单栏</option>
+                        <option value="two-column">双栏</option>
+                        <option value="wide">宽屏</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>编辑内容</label>
+                    <div class="editor-wrapper">
+                        <div class="editor-toolbar" id="editorToolbar">
+                            <select class="tb-select" id="tbHeading" onchange="editorCmd('formatBlock', this.value)">
+                                <option value="p">正文</option>
+                                <option value="h1">标题 1</option>
+                                <option value="h2">标题 2</option>
+                                <option value="h3">标题 3</option>
+                            </select>
+                            <span class="tb-divider"></span>
+                            <button class="tb-btn" onclick="editorCmd('bold')" title="加粗"><b>B</b></button>
+                            <button class="tb-btn" onclick="editorCmd('italic')" title="斜体"><i>I</i></button>
+                            <button class="tb-btn" onclick="editorCmd('underline')" title="下划线"><u>U</u></button>
+                            <span class="tb-divider"></span>
+                            <button class="tb-btn" onclick="editorCmd('justifyLeft')" title="左对齐">◀</button>
+                            <button class="tb-btn" onclick="editorCmd('justifyCenter')" title="居中">◆</button>
+                            <button class="tb-btn" onclick="editorCmd('justifyRight')" title="右对齐">▶</button>
+                            <span class="tb-divider"></span>
+                            <button class="tb-btn" onclick="insertImage()" title="插入图片">🖼</button>
+                            <button class="tb-btn" onclick="insertLink()" title="插入链接">🔗</button>
+                            <button class="tb-btn" onclick="insertFileLink()" title="上传文件">📎</button>
+                        </div>
+                        <div class="editor-content" contenteditable="true" id="richEditor"></div>
+                        <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="uploadImage(this)">
+                        <input type="file" id="fileInput" style="display:none" onchange="uploadFile(this)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span id="pageSaveStatus" class="save-status"></span>
+                <button class="btn" onclick="savePage()">保存</button>
+                <button class="btn btn-secondary" onclick="closeEditor()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseEditor">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="caseEditorTitle">添加案例/故障</h2>
+                <button class="modal-close" onclick="closeCaseEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editCaseId">
+                <div class="form-group">
+                    <label>标题</label>
+                    <input type="text" id="caseTitle" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>摘要</label>
+                    <input type="text" id="caseSummary" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>厂商</label>
+                    <select id="caseVendor" class="form-input">
+                        <option value="华为">华为</option>
+                        <option value="华三">华三</option>
+                        <option value="锐捷">锐捷</option>
+                        <option value="思科">思科</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>类型</label>
+                    <select id="caseCategory" class="form-input">
+                        <option value="case">运行案例</option>
+                        <option value="fault">故障分析</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>内容 (富文本)</label>
+                    <div class="editor-wrapper">
+                        <div class="editor-toolbar" id="caseEditorToolbar">
+                            <select class="tb-select" id="caseTbHeading" onchange="caseEditorCmd('formatBlock', this.value)">
+                                <option value="p">正文</option>
+                                <option value="h1">标题 1</option>
+                                <option value="h2">标题 2</option>
+                                <option value="h3">标题 3</option>
+                            </select>
+                            <span class="tb-divider"></span>
+                            <button class="tb-btn" onclick="caseEditorCmd('bold')" title="加粗"><b>B</b></button>
+                            <button class="tb-btn" onclick="caseEditorCmd('italic')" title="斜体"><i>I</i></button>
+                            <button class="tb-btn" onclick="caseEditorCmd('underline')" title="下划线"><u>U</u></button>
+                            <span class="tb-divider"></span>
+                            <button class="tb-btn" onclick="caseEditorCmd('justifyLeft')" title="左对齐">◀</button>
+                            <button class="tb-btn" onclick="caseEditorCmd('justifyCenter')" title="居中">◆</button>
+                            <button class="tb-btn" onclick="caseEditorCmd('justifyRight')" title="右对齐">▶</button>
+                            <span class="tb-divider"></span>
+                            <button class="tb-btn" onclick="caseInsertImage()" title="插入图片">🖼</button>
+                            <button class="tb-btn" onclick="caseInsertLink()" title="插入链接">🔗</button>
+                            <button class="tb-btn" onclick="caseInsertFileLink()" title="上传文件">📎</button>
+                        </div>
+                        <div class="editor-content" contenteditable="true" id="caseRichEditor"></div>
+                        <input type="file" id="caseImageInput" accept="image/*" style="display:none" onchange="caseUploadImage(this)">
+                        <input type="file" id="caseFileInput" style="display:none" onchange="caseUploadFile(this)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span id="caseSaveStatus" class="save-status"></span>
+                <button class="btn" onclick="saveCase()">保存</button>
+                <button class="btn btn-secondary" onclick="closeCaseEditor()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

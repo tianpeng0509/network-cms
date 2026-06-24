@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华三 - 企业网络运维平台</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="./index.html" class="logo">NetOps</a>
+            <nav class="nav" id="mainNav">
+                
+                <a href="./index.html" class="nav-link">首页</a>
+                
+                <a href="./page_2_华为.html" class="nav-link">华为</a>
+                
+                <a href="./page_3_华三.html" class="nav-link">华三</a>
+                
+                <a href="./page_4_锐捷.html" class="nav-link">锐捷</a>
+                
+                <a href="./page_5_思科.html" class="nav-link">思科</a>
+                
+                <a href="./page_6_工具下载.html" class="nav-link">工具下载</a>
+                
+                <a href="./page_7_测试.html" class="nav-link">测试</a>
+                
+            </nav>
+            
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            
+<article class="page-content layout-single">
+    <h1>华三</h1>
+    <div class="content-body"><h2>华三常用技术</h2>
+<ul>
+<li><strong>Comware</strong> — 华三统一网络操作系统平台</li>
+<li><strong>IRF (Intelligent Resilient Framework)</strong> — 智能弹性架构堆叠技术</li>
+<li><strong>MDC (Multitenant Device Context)</strong> — 多租户设备虚拟化</li>
+<li><strong>SecPath</strong> — 安全产品系列，包括防火墙/IPS</li>
+<li><strong>EIA (EAD Identity Assistant)</strong> — 终端准入控制</li>
+</ul>
+<h2>企业常见案例</h2>
+<h3>案例一：IRF堆叠部署</h3>
+<p>某高校校园网核心采用两台S12500部署IRF，跨设备链路聚合上联出口路由器。IRF MAD检测采用BFD+多Active检测，确保堆叠分裂时快速切换。</p>
+<h3>案例二：策略路由引流</h3>
+<p>企业出口部署两台SecPath防火墙，通过策略路由将不同业务流量分发到不同ISP链路，实现带宽利用最大化。PBR基于应用协议五元组匹配。</p>
+<h2>常见故障及解决方案</h2>
+<h3>IRF堆叠分裂</h3>
+<p><strong>现象：</strong>堆叠成员设备脱离导致网络中断<br><strong>排查：</strong>检查IRF端口光模块状态、堆叠线缆<br><strong>解决：</strong>启用MAD检测，配置恢复优先级，修复IRF端口链路</p>
+<h3>802.1X认证失败</h3>
+<p><strong>现象：</strong>终端无法通过802.1X接入网络<br><strong>排查：</strong>检查RADIUS服务器可达性、EAP报文交互<br><strong>解决：</strong>调整dot1x timer参数，检查证书有效性</p></div>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 企业网络运维平台 &middot; 简约 · 高效</p>
+        </div>
+    </footer>
+
+    <script src="./static/js/main.js"></script>
+</body>
+</html>

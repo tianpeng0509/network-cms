@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业网络运维平台</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="./index.html" class="logo">NetOps</a>
+            <nav class="nav" id="mainNav">
+                
+                <a href="./index.html" class="nav-link">首页</a>
+                
+                <a href="./page_2_华为.html" class="nav-link">华为</a>
+                
+                <a href="./page_3_华三.html" class="nav-link">华三</a>
+                
+                <a href="./page_4_锐捷.html" class="nav-link">锐捷</a>
+                
+                <a href="./page_5_思科.html" class="nav-link">思科</a>
+                
+                <a href="./page_6_工具下载.html" class="nav-link">工具下载</a>
+                
+                <a href="./page_7_测试.html" class="nav-link">测试</a>
+                
+            </nav>
+            
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            
+<section class="hero">
+    <div class="hero-body">
+        
+        
+        
+    </div>
+</section>
+
+<div class="vendor-tabs">
+    
+    <button class="tab-btn active" onclick="switchTab('华为', this)">华为</button>
+    
+    <button class="tab-btn " onclick="switchTab('华三', this)">华三</button>
+    
+    <button class="tab-btn " onclick="switchTab('锐捷', this)">锐捷</button>
+    
+    <button class="tab-btn " onclick="switchTab('思科', this)">思科</button>
+    
+</div>
+
+<div class="search-bar">
+    <input type="text" class="search-input" id="caseSearch" placeholder="搜索案例/故障标题或摘要..." oninput="filterCases(this.value)">
+</div>
+
+
+<section class="section vendor-section" id="tab-华为" >
+    <div class="section-actions">
+        <h2 class="section-title">华为 案例与故障</h2>
+    </div>
+    
+    
+    <div class="card-grid">
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-fault">故障</span>
+                <h3>华为S5735 iStack堆叠成员离线</h3>
+            </div>
+            <p class="card-summary">堆叠成员设备异常离线导致业务中断。</p>
+            <div class="card-body"><h3>故障现象</h3><p>iStack四台成员中一台离线，剩余三台重新选举Master后部分端口转发异常。</p><h3>排查过程</h3><p>1. 检查离线设备堆叠口光模块故障<br>2. 查看主设备日志发现堆叠超时<br>3. 原Master优先级未配置导致重新选举</p><h3>解决方案</h3><p>更换故障光模块，配置Master优先级为255固定主设备。</p></div>
+        </article>
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-case">案例</span>
+                <h3>华为CE12800 M-LAG双活网关故障</h3>
+            </div>
+            <p class="card-summary">M-LAG peer-link链路中断导致双活网关流量黑洞。</p>
+            <div class="card-body"><h3>故障现象</h3><p>M-LAG两台CE12800之间peer-link光纤中断，备设备上的网关流量无法转发。</p><h3>排查过程</h3><p>1. 检查peer-link接口状态为down<br>2. keepalive链路正常，MAD检测触发<br>3. 备设备进入Recovery状态，禁用业务端口</p><h3>根因分析</h3><p>peer-link光纤因施工被挖断，MAD检测正确触发但业务恢复需人工介入。</p><h3>解决方案</h3><p>修复光纤链路后，在备设备执行<code>undo m-lag mad</code>恢复转发。</p></div>
+        </article>
+        
+    </div>
+    
+</section>
+
+<section class="section vendor-section" id="tab-华三" style="display:none">
+    <div class="section-actions">
+        <h2 class="section-title">华三 案例与故障</h2>
+    </div>
+    
+    
+    <div class="card-grid">
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-case">案例</span>
+                <h3>华三SecPath防火墙吞吐性能瓶颈</h3>
+            </div>
+            <p class="card-summary">出口防火墙在高流量时段出现丢包。</p>
+            <div class="card-body"><h3>故障现象</h3><p>业务高峰期出口防火墙CPU飙升至95%，出现丢包现象。</p><h3>排查过程</h3><p>1. 查看防火墙session表项超过规格80%<br>2. 开启攻击防范检查未发现异常<br>3. 分析流量构成发现P2P下载占用大量连接</p><h3>解决方案</h3><p>配置QoS限速P2P流量，启用快速转发模式，规划防火墙集群扩容。</p></div>
+        </article>
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-fault">故障</span>
+                <h3>华三IRF堆叠MAD检测误触发</h3>
+            </div>
+            <p class="card-summary">BFD MAD因链路抖动误检测导致堆叠分裂。</p>
+            <div class="card-body"><h3>故障现象</h3><p>两台S12500 IRF堆叠频繁处于Recovery状态，每次持续30秒后恢复。</p><h3>排查过程</h3><p>1. 检查MAD检测配置，BFD检测间隔50ms<br>2. 发现BFD会话因中间链路拥塞偶发超时<br>3. MAD检测灵敏度设置过高</p><h3>解决方案</h3><p>调整BFD检测间隔为200ms，乘数为5，降低MAD误检测概率。</p></div>
+        </article>
+        
+    </div>
+    
+</section>
+
+<section class="section vendor-section" id="tab-锐捷" style="display:none">
+    <div class="section-actions">
+        <h2 class="section-title">锐捷 案例与故障</h2>
+    </div>
+    
+    
+    <div class="card-grid">
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-fault">故障</span>
+                <h3>锐捷智分AP频繁离线</h3>
+            </div>
+            <p class="card-summary">AP与无线控制器间CAPWAP隧道不稳定。</p>
+            <div class="card-body"><h3>故障现象</h3><p>办公区20台RG-AP720频繁在Online/Offline间切换。</p><h3>排查过程</h3><p>1. 检查AP与AC间网络延迟在5-50ms波动<br>2. CAPWAP控制报文超时导致AP重启隧道<br>3. 中间传输网络存在广播风暴</p><h3>解决方案</h3><p>优化接入层STP配置，划分AP专用管理VLAN，调整CAPWAP超时时间为45秒。</p></div>
+        </article>
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-case">案例</span>
+                <h3>锐捷VSU堆叠版本升级回退</h3>
+            </div>
+            <p class="card-summary">VSU堆叠在线升级失败后回退到旧版本。</p>
+            <div class="card-body"><h3>案例背景</h3><p>两台RG-S8612 VSU堆叠需从RGOS 10.4升级到11.0。</p><h3>升级过程</h3><p>1. 备设备升级成功，主备倒换后新主设备运行11.0<br>2. 原主设备升级后无法启动，版本不兼容<br>3. 触发自动回退机制恢复到10.4</p><h3>经验总结</h3><p>VSU跨大版本升级需注意中间版本过渡，先查阅版本兼容性矩阵。</p></div>
+        </article>
+        
+    </div>
+    
+</section>
+
+<section class="section vendor-section" id="tab-思科" style="display:none">
+    <div class="section-actions">
+        <h2 class="section-title">思科 案例与故障</h2>
+    </div>
+    
+    
+    <div class="card-grid">
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-case">案例</span>
+                <h3>思科Catalyst HSRP主备频繁切换</h3>
+            </div>
+            <p class="card-summary">HSRP主网关因上行链路抖动频繁让位。</p>
+            <div class="card-body"><h3>故障现象</h3><p>HSRP Active网关每隔10-15分钟切换一次，影响终端网关稳定性。</p><h3>排查过程</h3><p>1. 检查HSRP定时器使用默认值1秒/3秒<br>2. 上行接口存在微量丢包导致track对象抖动<br>3. 未配置抢占延迟</p><h3>解决方案</h3><p>配置standby preempt delay minimum 300，上行接口部署IP SLA联动track。</p></div>
+        </article>
+        
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-fault">故障</span>
+                <h3>思科Nexus VPC Peer-link一致性检查失败</h3>
+            </div>
+            <p class="card-summary">VPC域因配置不一致进入Suspended状态。</p>
+            <div class="card-body"><h3>故障现象</h3><p>Nexus 9000 VPC Peer两端Type-1配置不一致，VPC成员端口全部Suspended。</p><h3>排查过程</h3><p>1. 检查两端VPC配置发现MTU值不匹配<br>2. VPC一致性检查自动挂起成员口<br>3. 修正MTU配置后VPC自动恢复</p><h3>解决方案</h3><p>确保VPC peer两端所有相关接口配置完全一致，使用<code>show vpc consistency-parameters</code>验证。</p></div>
+        </article>
+        
+    </div>
+    
+</section>
+
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 企业网络运维平台 &middot; 简约 · 高效</p>
+        </div>
+    </footer>
+
+    <script src="./static/js/main.js"></script>
+</body>
+</html>

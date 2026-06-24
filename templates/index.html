@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}企业网络运维平台{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-body">
+        {% if home_page %}
+        {{ home_page.content | safe }}
+        {% else %}
+        <h1>企业网络运维知识库</h1>
+        <p>常用网络运行案例与故障分析，助力高效运维</p>
+        {% endif %}
+    </div>
+</section>
+
+<div class="vendor-tabs">
+    {% for vendor in vendors %}
+    <button class="tab-btn {% if loop.first %}active{% endif %}" onclick="switchTab('{{ vendor }}', this)">{{ vendor }}</button>
+    {% endfor %}
+</div>
+
+<div class="search-bar">
+    <input type="text" class="search-input" id="caseSearch" placeholder="搜索案例/故障标题或摘要..." oninput="filterCases(this.value)">
+</div>
+
+{% for vendor in vendors %}
+<section class="section vendor-section" id="tab-{{ vendor }}" {% if not loop.first %}style="display:none"{% endif %}>
+    <div class="section-actions">
+        <h2 class="section-title">{{ vendor }} 案例与故障</h2>
+    </div>
+    {% set items = vendor_cases[vendor] %}
+    {% if items %}
+    <div class="card-grid">
+        {% for item in items %}
+        <article class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="tag tag-{{ item.category }}">{{ '案例' if item.category == 'case' else '故障' }}</span>
+                <h3>{{ item.title }}</h3>
+            </div>
+            <p class="card-summary">{{ item.summary }}</p>
+            <div class="card-body">{{ item.content | safe }}</div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-hint">暂无内容，请在管理后台添加</p>
+    {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

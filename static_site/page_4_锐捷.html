@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锐捷 - 企业网络运维平台</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="./index.html" class="logo">NetOps</a>
+            <nav class="nav" id="mainNav">
+                
+                <a href="./index.html" class="nav-link">首页</a>
+                
+                <a href="./page_2_华为.html" class="nav-link">华为</a>
+                
+                <a href="./page_3_华三.html" class="nav-link">华三</a>
+                
+                <a href="./page_4_锐捷.html" class="nav-link">锐捷</a>
+                
+                <a href="./page_5_思科.html" class="nav-link">思科</a>
+                
+                <a href="./page_6_工具下载.html" class="nav-link">工具下载</a>
+                
+                <a href="./page_7_测试.html" class="nav-link">测试</a>
+                
+            </nav>
+            
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            
+<article class="page-content layout-single">
+    <h1>锐捷</h1>
+    <div class="content-body"><h2>锐捷常用技术</h2>
+<ul>
+<li><strong>RGOS</strong> — 锐捷网络操作系统</li>
+<li><strong>VSU (Virtual Switching Unit)</strong> — 虚拟交换单元堆叠技术</li>
+<li><strong>MAP (Media Access Point)</strong> — 智分无线AP方案</li>
+<li><strong>极简网络</strong> — 园区网零配置开局方案</li>
+<li><strong>SDN控制器</strong> — RG-Controller统一管理平台</li>
+</ul>
+<h2>企业常见案例</h2>
+<h3>案例一：VSU堆叠升级</h3>
+<p>某企业核心两台RG-S8612部署VSU，需升级RGOS版本。采用逐台升级方式，先升级备设备后主备倒换，业务中断小于1秒。</p>
+<h3>案例二：智分AP无线覆盖</h3>
+<p>办公楼部署RG-AP720-I智分AP，配合RG-WS系列无线控制器实现无缝漫游。终端漫游切换延迟小于50ms，支持每AP 256用户并发。</p>
+<h2>常见故障及解决方案</h2>
+<h3>DHCP地址池耗尽</h3>
+<p><strong>现象：</strong>新终端无法获取IP地址<br><strong>排查：</strong>检查DHCP地址池利用率、租期设置<br><strong>解决：</strong>扩大地址池范围，调整租期为1小时，配置DHCP Snooping防私设</p>
+<h3>PoE供电故障</h3>
+<p><strong>现象：</strong>AP/摄像头频繁重启<br><strong>排查：</strong>检查PoE功率预算、线缆质量<br><strong>解决：</strong>增加PoE注入器，更换超五类以上网线，配置优先级供电</p></div>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 企业网络运维平台 &middot; 简约 · 高效</p>
+        </div>
+    </footer>
+
+    <script src="./static/js/main.js"></script>
+</body>
+</html>
